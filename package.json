@@ -1,0 +1,15 @@
+{
+  "name": "mcpaudit-agent",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Autonomous MCP config security & token-cost auditing AI agent instrumented with Sentry AI Agent Tracing",
+  "scripts": {
+    "audit:buggy": "node --import ./src/instrument.mjs src/run-benchmark.mjs --mode=v1-buggy",
+    "audit:fixed": "node --import ./src/instrument.mjs src/run-benchmark.mjs --mode=v2-fixed",
+    "audit:compare": "node --import ./src/instrument.mjs src/run-benchmark.mjs --mode=both",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.25.0"
+  }
+}

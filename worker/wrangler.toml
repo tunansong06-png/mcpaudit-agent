@@ -1,0 +1,6 @@
+name = "mcpaudit-agent"
+main = "index.js"
+compatibility_date = "2025-12-01"
+
+[ai]
+binding = "AI"

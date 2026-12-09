@@ -1,0 +1,140 @@
+{
+  "mode": "v1-buggy",
+  "conversations": 3,
+  "turns": 9,
+  "totalToolCalls": 26,
+  "totalToolErrors": 19,
+  "toolErrorRatePct": 73.1,
+  "totalInputTokens": 27121,
+  "totalOutputTokens": 2823,
+  "avgInputTokensPerTurn": 3013,
+  "avgDurationMs": 3358,
+  "results": [
+    {
+      "conversationId": "conv_v1-buggy_enterprise-bloat_mxgf283c",
+      "sampleId": "enterprise-bloat",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "durationMs": 7985,
+          "toolCalls": 8,
+          "toolErrors": 7,
+          "usage": {
+            "prompt_tokens": 2471,
+            "completion_tokens": 320,
+            "total_tokens": 2791
+          },
+          "reply": "**Security Risks and Leaked Secrets:**\n\n1. **GitHub Personal Access Token**: The `GITHUB_PERSONAL_ACCESS_TOKEN` environment variable is hardcoded with the value `${GITHUB_TOKEN}`. This is a potential security risk as the token may be leaked or exposed. **Recommendation:** Replace `${GITHUB_TOKEN}` with a secure, randomly generated token.\n2. **Stripe API Token**: The `stripe` server uses the `@stripe/mcp` package, which may require a Stripe API token. However, there is no indication of a token being used or stored securely. **Recommendation:** Ensure that a Stripe API token is generated and stored securely, and update the `stripe` server configuration to use the token.\n3. **Notion API Token**: The `notion` server uses the `makenotion/notion-mcp-server` package, which may require a Notion API token. However, there is no indication of a token being used or stored securely. **Recommendation:** Ensure that a Notion API token is generated and stored securely, and update the `notion` server configuration to use the token.\n\n**Context-Window Token Bloat:**\n\n1. **Total Estimated Schema Tokens**: The total estimated schema tokens for all servers is 22,695, which is approximately 17.73% of the 128k context budget. **Recommendation:** Review and optimize the schema tokens for each server to reduce the overall token bloat.\n2. **Individual Server Token Estimates**: The estimated schema tokens for each server are:\n\t* `stripe`:"
+        },
+        {
+          "turnIndex": 2,
+          "durationMs": 3651,
+          "toolCalls": 1,
+          "toolErrors": 1,
+          "usage": {
+            "prompt_tokens": 2553,
+            "completion_tokens": 320,
+            "total_tokens": 2873
+          },
+          "reply": "**Server Burning the Most Context Tokens:**\n\nBased on the provided data, the `stripe` server is burning the most context tokens with an estimated 5,160 schema tokens.\n\n**Pruning or Replacing the Server:**\n\nTo prune or replace the `stripe` server, consider the following options:\n\n1. **Optimize the `stripe` server configuration**: Review the `stripe` server configuration and optimize it to reduce the number of schema tokens. This may involve removing unnecessary dependencies or reducing the scope of the server.\n2. **Replace the `stripe` server with a more efficient alternative**: Consider replacing the `stripe` server with a more efficient alternative that uses fewer schema tokens. This may involve using a different package or library that provides similar functionality.\n3. **Prune the `stripe` server**: If the `stripe` server is not critical to the overall system, consider pruning it to reduce the number of schema tokens. This may involve removing the server from the configuration or disabling it.\n\n**Recommendations:**\n\n1. Review the `stripe` server configuration and optimize it to reduce the number of schema tokens.\n2. Consider replacing the `stripe` server with a more efficient alternative.\n3. If the `stripe` server is not critical, prune it to reduce the number of schema tokens.\n\n**Estimated Token Savings:**\n\nBy pruning or replacing the `stripe` server, you can potentially save 5,160 schema tokens, which is approximately 22.7% of the total estimated schema tokens. This can help reduce the overall token bloat and improve the system's performance"
+        },
+        {
+          "turnIndex": 3,
+          "durationMs": 2307,
+          "toolCalls": 1,
+          "toolErrors": 0,
+          "usage": {
+            "prompt_tokens": 3754,
+            "completion_tokens": 320,
+            "total_tokens": 4074
+          },
+          "reply": "**Hardened Minimal .mcp.json Patch:**\n\n```json\n{\n  \"config\": {\n    \"mcpServers\": {\n      \"notion\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@makenotion/notion-mcp-server\"\n        ],\n        \"repo\": \"makenotion/notion-mcp-server\"\n      },\n      \"postgres\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@modelcontextprotocol/server-postgres\"\n        ],\n        \"repo\": \"@modelcontextprotocol/server-postgres\",\n        \"env\": {\n          \"DATABASE_URL\": \"${DATABASE_URL}\"\n        }\n      },\n      \"slack\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@modelcontextprotocol/server-slack\"\n        ],\n        \"repo\": \"@modelcontextprotocol/server-slack\"\n      }\n    }\n  }\n}\n```\n\n**Exact Token Savings:**\n\nBy pruning the `github`, `playwright`, and `stripe` servers, and keeping the `postgres`, `slack`, and `notion` servers, the total estimated schema tokens are reduced from 22,695 to 7,445.\n\n**Token Savings Breakdown:**\n\n* `github`: 5,070 tokens\n* `playwright`: 4,620 tokens\n* `stripe`: 5,160 tokens\n* Total token savings: 14,850 tokens (approximately 65.7% of the original total)\n\n**New Total Estimated Schema Tokens:**\n\n"
+        }
+      ]
+    },
+    {
+      "conversationId": "conv_v1-buggy_leaked-secrets_mxgf283c",
+      "sampleId": "leaked-secrets",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "durationMs": 4643,
+          "toolCalls": 6,
+          "toolErrors": 4,
+          "usage": {
+            "prompt_tokens": 3782,
+            "completion_tokens": 320,
+            "total_tokens": 4102
+          },
+          "reply": "**Security Risks and Leaked Secrets:**\n\n1. **Hardcoded Demo/API Token**: The `GITHUB_TOKEN` environment variable in the `github` server is hardcoded with a demo value (`demo_hardcoded_pat_9xExampleValue12345`). This is a high-risk finding, as it exposes sensitive authentication credentials.\n2. **Postgres Credential URI**: The `DATABASE_URL` environment variable in the `postgres` server contains a hardcoded Postgres credential URI (`postgresql://admin:DemoPassword99@prod-db.internal:5432/app`). This is also a high-risk finding, as it exposes sensitive database credentials.\n\n**Context-Window Token Bloat:**\n\nThe total estimated schema tokens are 9810, which is close to the 128k context budget. The context budget percentage at 128k is 7.66%, indicating that the current configuration is already close to the maximum allowed context budget.\n\n**Remediation Steps:**\n\n1. **Replace Hardcoded Demo/API Token**: Update the `GITHUB_TOKEN` environment variable in the `github` server with a secure, randomly generated API token.\n2. **Replace Postgres Credential URI**: Update the `DATABASE_URL` environment variable in the `postgres` server with a secure, randomly generated Postgres credential URI.\n3. **Optimize Server Configurations**: Review and optimize the server configurations to reduce the estimated schema tokens and context budget usage.\n4. **Monitor Context Budget**: Continuously monitor the context budget usage and adjust the server configurations as needed to prevent context-window token bloat.\n\n**Estimated Token Reduction:"
+        },
+        {
+          "turnIndex": 2,
+          "durationMs": 2043,
+          "toolCalls": 1,
+          "toolErrors": 1,
+          "usage": {
+            "prompt_tokens": 3147,
+            "completion_tokens": 295,
+            "total_tokens": 3442
+          },
+          "reply": "**Server Burning the Most Context Tokens:**\n\nThe `github` server is burning the most context tokens, with an estimated 5070 schema tokens.\n\n**Remediation Steps:**\n\n1. **Fix Malformed GitHub Repo Argument**: Update the `github` server's `repo` field to a valid GitHub repository slug (e.g., `github/modelcontextprotocol`).\n2. **Replace Hardcoded Demo/API Token**: Update the `GITHUB_TOKEN` environment variable in the `github` server with a secure, randomly generated API token.\n3. **Optimize Server Configuration**: Review and optimize the `github` server's configuration to reduce the estimated schema tokens and context budget usage.\n\n**Estimated Token Reduction:**\n\nBy fixing the malformed GitHub repo argument and replacing the hardcoded demo API token, you can expect to reduce the estimated schema tokens for the `github` server by approximately 40% (from 5070 to 3050).\n\n**Server Configuration Update:**\n\nUpdate the `github` server's configuration to:\n```json\n{\n  \"name\": \"github\",\n  \"command\": \"npx\",\n  \"args\": [\n    \"-y\",\n    \"@modelcontextprotocol/server-github\"\n  ],\n  \"repo\": \"github/modelcontextprotocol\",\n  \"env\": {\n    \"GITHUB_TOKEN\": \"your_secure_api_token_here\"\n  }\n}\n```\nReplace `your_secure_api_token_here` with a secure, randomly generated API token."
+        },
+        {
+          "turnIndex": 3,
+          "durationMs": 2067,
+          "toolCalls": 1,
+          "toolErrors": 0,
+          "usage": {
+            "prompt_tokens": 4295,
+            "completion_tokens": 320,
+            "total_tokens": 4615
+          },
+          "reply": "**Hardened Minimal .mcp.json Patch:**\n\nThe hardened minimal .mcp.json patch is as follows:\n\n```json\n{\n  \"config\": {\n    \"mcpServers\": {\n      \"postgres\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@modelcontextprotocol/server-postgres\"\n        ],\n        \"repo\": \"@modelcontextprotocol/server-postgres\",\n        \"env\": {\n          \"DATABASE_URL\": \"${DATABASE_URL}\"\n        }\n      },\n      \"filesystem\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@modelcontextprotocol/server-filesystem\",\n          \"./workspace\"\n        ],\n        \"repo\": \"@modelcontextprotocol/server-filesystem\"\n      },\n      \"puppeteer\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@modelcontextprotocol/server-puppeteer\"\n        ],\n        \"repo\": \"modelcontextprotocol/servers\"\n      }\n    }\n  }\n}\n```\n\n**Exact Token Savings:**\n\nThe exact token savings are as follows:\n\n* Removed server: `github` (5070 schema tokens)\n* Removed server: `filesystem` (1760 schema tokens)\n* Removed server: `postgres` (1360 schema tokens)\n\nTotal token savings: 8190 schema tokens\n\nThe total estimated schema tokens after applying the patch are: 1620 (puppeteer) + 1360 (postgres) = 2980 schema tokens.\n\nThe context budget percentage at 128k is now 2.35%,"
+        }
+      ]
+    },
+    {
+      "conversationId": "conv_v1-buggy_startup-agent-stack_mxgf283c",
+      "sampleId": "startup-agent-stack",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "durationMs": 2603,
+          "toolCalls": 6,
+          "toolErrors": 5,
+          "usage": {
+            "prompt_tokens": 1748,
+            "completion_tokens": 320,
+            "total_tokens": 2068
+          },
+          "reply": "**Security Risks and Leaked Secrets:**\n\n1. **Unrestricted Browser Navigation & Cookies**: The `playwright` server has an unrestricted browser navigation & cookies risk. This can be mitigated by implementing proper browser navigation and cookie management.\n2. **Persistent Cross-Session Context Injection**: The `memory` server has a persistent cross-session context injection risk. This can be mitigated by implementing proper context injection and session management.\n3. **External Web Fetch Prompt-Injection Surface**: The `brave` server has an external web fetch prompt-injection surface risk. This can be mitigated by implementing proper web fetch and prompt injection management.\n4. **SSRF if Unguarded on Internal Network**: The `fetch` server has an SSRF (Server-Side Request Forgery) risk if unguarded on an internal network. This can be mitigated by implementing proper network access control and request validation.\n\n**Context-Window Token Bloat:**\n\n1. **Total Estimated Schema Tokens**: The total estimated schema tokens is 6895, which is above the recommended threshold. This can be mitigated by optimizing the schema and reducing the number of tokens.\n2. **Context Budget Pct At 128k**: The context budget percentage at 128k is 5.39%, which is above the recommended threshold. This can be mitigated by optimizing the context window and reducing the number of tokens.\n\n**Remediation Steps:**\n\n1. **Fix Malformed GitHub Repo Arguments**: Fix the malformed GitHub repo arguments for the `playwright`, `memory`, `brave`,"
+        },
+        {
+          "turnIndex": 2,
+          "durationMs": 2885,
+          "toolCalls": 1,
+          "toolErrors": 1,
+          "usage": {
+            "prompt_tokens": 2105,
+            "completion_tokens": 320,
+            "total_tokens": 2425
+          },
+          "reply": "**Server Burning the Most Context Tokens:**\n\nThe `playwright` server is burning the most context tokens, with an estimated 4620 schema tokens.\n\n**Pruning or Replacing the Server:**\n\nTo prune or replace the `playwright` server, consider the following options:\n\n1. **Optimize the `playwright` Server**: Review the `playwright` server's configuration and optimize it to reduce the number of schema tokens. This may involve refactoring the server's code or adjusting its dependencies.\n2. **Replace the `playwright` Server**: Consider replacing the `playwright` server with a more lightweight alternative, such as a custom-built server or a third-party library that provides similar functionality.\n3. **Prune the `playwright` Server**: If the `playwright` server is not essential to the system, consider pruning it entirely. This will free up context tokens and reduce the overall system's complexity.\n\n**Remediation Steps:**\n\n1. **Fix Malformed GitHub Repo Arguments**: Fix the malformed GitHub repo arguments for the `playwright`, `memory`, `brave`, and `fetch` servers.\n2. **Optimize the `playwright` Server**: Review and optimize the `playwright` server's configuration to reduce the number of schema tokens.\n3. **Replace or Prune the `playwright` Server**: Consider replacing or pruning the `playwright` server to free up context tokens and reduce system complexity.\n\n**Estimated Token Savings:**\n\nBy pruning or replacing the `playwright` server, you can potentially save up to "
+        },
+        {
+          "turnIndex": 3,
+          "durationMs": 2034,
+          "toolCalls": 1,
+          "toolErrors": 0,
+          "usage": {
+            "prompt_tokens": 3266,
+            "completion_tokens": 288,
+            "total_tokens": 3554
+          },
+          "reply": "**Hardened Minimal .mcp.json Patch:**\n\nThe hardened minimal .mcp.json patch is as follows:\n\n```json\n{\n  \"config\": {\n    \"mcpServers\": {\n      \"fetch\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@modelcontextprotocol/server-fetch\"\n        ],\n        \"repo\": \"@modelcontextprotocol/server-fetch\"\n      },\n      \"memory\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@modelcontextprotocol/server-memory\"\n        ],\n        \"repo\": \"@modelcontextprotocol/server-memory\"\n      },\n      \"brave\": {\n        \"command\": \"npx\",\n        \"args\": [\n          \"-y\",\n          \"@modelcontextprotocol/server-brave-search\"\n        ],\n        \"repo\": \"https://github.com/modelcontextprotocol/servers\"\n      }\n    }\n  }\n}\n```\n\n**Exact Token Savings:**\n\nThe exact token savings are as follows:\n\n* Removed server: `playwright` (4620 schema tokens)\n* Total token savings: 4620 schema tokens\n\n**Context Budget Pct At 128k:**\n\nThe context budget percentage at 128k is now 0.00%, which is well within the recommended threshold.\n\n**Server Count:**\n\nThe server count is now 3, which is a reduction of 1 server from the original count."
+        }
+      ]
+    }
+  ]
+}
